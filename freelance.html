@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2ecdf">
+  <meta name="description" content="Freelance client work by Lov Chaudhary.">
+  <title>Freelance · A Portfolio in Stone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f2ecdf;
+      --ink: #292e23;
+      --olive: #4a5138;
+      --muted: #35372d;
+      --clay: #60321f;
+      --line: #958575;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "DM Sans", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--sans); }
+    .hero-stage { position: relative; isolation: isolate; }
+    .backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(ellipse at 75% 55%, #dec7a8 0%, #ebe0cf 43%, var(--paper) 76%);
+    }
+    body { isolation: isolate; }
+    .backdrop canvas { display: block; position: absolute; }
+    .model { inset: 5% 0 4%; width: 100%; height: 91%; }
+    .sketch { width: 100%; height: 100%; }
+    .model.rendered + .sketch { display: none; }
+    a { color: inherit; text-underline-offset: .25em; }
+    a:focus-visible { outline: 2px solid var(--clay); outline-offset: 5px; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 600; }
+    .frame { width: min(100% - 7rem, 1280px); margin-inline: auto; }
+    .label { font-size: .875rem; text-transform: uppercase; letter-spacing: .15em; font-weight: 700; }
+    .top { border-bottom: 1px solid var(--line); }
+    .top .frame, nav, .footer { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    .top .frame { min-height: 80px; }
+    .wordmark { font: 600 1.75rem/1 var(--serif); text-decoration: none; }
+    nav a { font-size: .9375rem; font-weight: 600; text-decoration: none; }
+    nav a:hover, .footer a:hover { text-decoration: underline; }
+    .hero { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; position: relative; min-height: clamp(34rem, calc(100svh - 80px), 56rem); padding-block: 4.5rem 6rem; }
+    .hero-copy .label { color: var(--clay); margin-bottom: 1.4rem; }
+    h1 { font-size: clamp(4.1rem, 8.65vw, 8.7rem); line-height: .91; letter-spacing: -.035em; }
+    h1 em { display: block; color: var(--olive); font-weight: 500; }
+    .intro { margin-top: 1.6rem; color: var(--muted); max-width: 27ch; font-size: 1.12rem; }
+    .button { display: inline-flex; align-items: center; margin-top: 1.7rem; min-height: 48px; padding: .65rem 1.25rem; border: 1px solid var(--olive); background: var(--olive); color: #fff9ee; text-decoration: none; font-weight: 600; font-size: .9375rem; }
+    .button:hover { background: var(--ink); border-color: var(--ink); }
+    .drawing-caption { position: absolute; bottom: 1.25rem; right: 0; color: var(--ink); font-size: .875rem; }
+    .page-body { background: var(--paper); }
+    .section { border-top: 1px solid var(--line); padding-block: clamp(2.75rem, 6vw, 5.5rem); }
+    h2 { font-size: clamp(3rem, 6vw, 5rem); line-height: 1; letter-spacing: -.025em; }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .65rem 2rem; margin-bottom: 1.8rem; }
+    .section-head p { color: var(--ink); }
+    .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .project { border: 1px solid var(--line); padding: clamp(1.3rem, 3vw, 2.25rem); background: #ebe0cf; }
+    .project + .project { background: #e8e5d7; }
+    .project .label { color: var(--clay); }
+    .project h3 { font-size: clamp(2.25rem, 4vw, 3.25rem); line-height: 1.1; margin-block: 1rem .4rem; }
+    .project p + p { color: var(--muted); }
+    .about { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 3rem; align-items: start; }
+    .about p { max-width: 45ch; color: var(--muted); }
+    .footer { min-height: 80px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9375rem; }
+    @media (max-width: 860px) {
+      .frame { width: calc(100% - 3rem); }
+    }
+    @media (max-width: 650px) {
+      .frame { width: calc(100% - 2.5rem); }
+      .top .frame { min-height: 68px; gap: .75rem; }
+      nav { gap: 1rem; }
+      .about { grid-template-columns: 1fr; }
+      .hero { min-height: calc(100svh - 68px); justify-content: flex-start; padding-top: 3rem; padding-bottom: 23rem; }
+      .backdrop { background: radial-gradient(ellipse at 59% 74%, #decaac 0%, var(--paper) 64%); }
+      .drawing-caption { left: 0; right: auto; }
+      h1 { font-size: clamp(3.65rem, 15vw, 6rem); }
+      .model { inset: auto 0 2.6rem; height: 19rem; }
+      .projects { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  
+    .roman-mark { display: inline-block; color: #a64e2b; margin-right: .5rem; font-size: .8em; }
+
+    .entries { display: grid; gap: 1rem; }
+    .entry { width: min(100%, 36rem); padding: 1.2rem 1.5rem; border-top: 2px solid #b85b32; background: #ebe0cf; }
+    .entry:nth-child(even) { justify-self: end; background: #e8e5d7; }
+    .entry h3 { font-size: 2.25rem; line-height: 1; margin: .3rem 0 .6rem; }
+    @media(max-width:650px) { .entry { width: 94%; } nav { gap: .65rem; } }
+  
+    .projects-hero { overflow: hidden; }
+    .projects-art { position: absolute; right: -7%; inset-block: 4%; width: 76%; height: 92%; object-fit: contain; }
+    .projects-hero .hero-copy { max-width: 38%; }
+    .projects-hero .hero-copy p { max-width: 22ch; }
+    .project-list .entry { background: transparent; border: 0; padding: 1.4rem 0; }
+    .project-list .entry + .entry { border-top: 1px solid var(--line); }
+    @media (max-width: 650px) {
+      .projects-hero .hero { padding-bottom: clamp(18rem, 102vw, 31rem); }
+      .projects-hero .hero-copy { max-width: 100%; }
+      .projects-art { width: 143%; max-width: none; height: clamp(17rem, 93vw, 29rem); inset: auto auto 1.25rem 50%; transform: translateX(-50%); }
+    }
+  
+    .masonry-source { visibility: hidden; }
+    .masonry-animation { pointer-events: none; }
+    .masonry-animation[hidden] { display: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .projects-hero .hero-copy { animation: project-copy-in .55s ease-out both; }
+      @keyframes project-copy-in {
+        from { opacity: 0; transform: translateY(.65rem); }
+        to { opacity: 1; transform: none; }
+      }
+      @view-transition { navigation: auto; }
+      ::view-transition-old(root) { animation-duration: .16s; }
+      ::view-transition-new(root) { animation-duration: .24s; }
+    }
+      #client-work .entry { justify-self: start; margin-inline: 0; text-align: left; width: 100%; }
+      .project-list .entry svg { color: var(--clay); }
+  </style>
+</head>
+<body id="top">
+  <header class="top">
+    <div class="frame">
+      <a class="wordmark" href="index.html">Home</a>
+    </div>
+  </header>
+  <main>
+    <div class="hero-stage projects-hero">
+      <div class="backdrop">
+        <img class="projects-art" src="rome-miniature.png" alt="Low-poly miniature of ancient Rome with the Colosseum, stadium and river.">
+      </div>
+      <section class="frame hero" aria-labelledby="projects-title">
+        <div class="hero-copy">
+          <h1 id="projects-title">Freelance</h1>
+          <p class="intro">Client websites I’ve built.</p>
+          <a class="button" href="#client-work">View client work</a>
+        </div>
+      </section>
+    </div>
+    <div class="page-body">
+      <section id="client-work" class="frame section project-list" aria-labelledby="client-work-title">
+        <div class="section-head"><h2 id="client-work-title">Client work</h2></div>
+        <article class="entry">
+          <h3>ICETCE Website</h3>
+          <p>A React website for ICETCE.</p>
+          <a href="https://github.com/Lovchaudhary/icetce-react">View on GitHub</a>
+        </article>
+        <article class="entry">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v17M7 21h10M4 7h16M5 7l-3 7h6L5 7zm14 0-3 7h6l-3-7zM2 14a3 3 0 0 0 6 0m8 0a3 3 0 0 0 6 0"/></svg>
+          <h3>N&amp;C Law Firm</h3>
+          <p>A website built for N&amp;C Law Firm.</p>
+        </article>
+      </section>
+    </div>
+  </main>
+  <footer class="frame footer">
+    <span>A Portfolio in Stone</span>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>

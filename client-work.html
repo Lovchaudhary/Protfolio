@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Work &amp; Freelance · A Portfolio in Stone</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&amp;family=DM+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100svh; color: #fff3df; background: #35271b; font: 1rem/1.6 "DM Sans", system-ui, sans-serif; isolation: isolate; }
+  .rome { position: fixed; z-index: -1; inset: 0; background: linear-gradient(90deg, #26190fe8 0%, #26190fb3 48%, #26190f1f 100%), url("rome-client-work.jpg") center / cover no-repeat; }
+  .frame { width: min(100% - 3rem, 1280px); margin-inline: auto; }
+  header { border-bottom: 1px solid #f3debd66; }
+  nav { display: flex; justify-content: space-between; gap: 1rem; align-items: center; min-height: 70px; }
+  a { color: inherit; text-underline-offset: .25em; }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+  main { padding-block: clamp(3rem,10vw,8rem); }
+  h1, h3 { font-family: "Cormorant Garamond", Georgia, serif; line-height: 1; margin: 0; }
+  h1 { font-size: clamp(3.6rem,9vw,7rem); }
+  h3 { font-size: clamp(2rem,5vw,3rem); }
+  .entries { max-width: 33rem; margin-top: 2.75rem; }
+  .entry { padding-block: 1.45rem; border-top: 1px solid #f3debd88; }
+  .entry svg { margin-bottom: .55rem; color: #e6b87c; }
+  @media (max-width:650px) { .rome { background-image: linear-gradient(#26190fc9,#26190f9c),url("rome-client-work.jpg"); } }
+</style>
+</head>
+<body>
+  <div class="rome" aria-hidden="true"></div>
+  <header><nav class="frame" aria-label="Main navigation"><a href="index.html">Home</a><a href="projects.html">Projects</a></nav></header>
+  <main class="frame">
+    <h1>My Client Work</h1>
+    <p>Freelance websites I’ve built.</p>
+    <div class="entries">
+<article class="entry">
+          <h3>ICETCE Website</h3>
+          <p>A React website for ICETCE.</p>
+          <a href="https://github.com/Lovchaudhary/icetce-react">View ICETCE on GitHub</a>
+        </article>
+<article class="entry">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v17M7 21h10M4 7h16M5 7l-3 7h6L5 7zm14 0-3 7h6l-3-7zM2 14a3 3 0 0 0 6 0m8 0a3 3 0 0 0 6 0"/></svg>
+          <h3>N&amp;C Law Firm</h3>
+          <p>A website built for N&amp;C Law Firm.</p>
+        </article>
+    </div>
+  </main>
+</body>
+</html>
